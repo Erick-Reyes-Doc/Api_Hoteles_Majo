@@ -1,0 +1,51 @@
+CREATE PROCEDURE sp_GetClientes
+AS
+BEGIN
+    SELECT PkCliente, Nombre, Apellido, Telefono, Correo 
+    FROM Cliente;
+END;
+GO
+
+CREATE PROCEDURE sp_InsertarCliente
+    @Nombre VARCHAR(20),
+    @Apellido VARCHAR(20),
+    @Telefono VARCHAR(10),
+    @Correo VARCHAR(20)
+AS
+BEGIN
+    INSERT INTO Cliente (Nombre, Apellido, Telefono, Correo)
+    VALUES (@Nombre, @Apellido, @Telefono, @Correo);
+END;
+GO
+
+
+CREATE PROCEDURE sp_ActualizarCliente
+    @IdCliente INT,
+    @Nombre VARCHAR(20),
+    @Apellido VARCHAR(20),
+    @Telefono VARCHAR(10),
+    @Correo VARCHAR(20)
+AS
+BEGIN
+    UPDATE Cliente 
+    SET Nombre = @Nombre, 
+        Apellido = @Apellido, 
+        Telefono = @Telefono, 
+        Correo = @Correo
+    WHERE PkCliente = @IdCliente;
+END;
+GO
+
+CREATE PROCEDURE sp_EliminarCliente
+    @IdCliente INT
+AS
+BEGIN
+    DELETE FROM Cliente 
+    WHERE PkCliente = @IdCliente;
+END;
+GO
+
+
+http://localhost:3000/api-docs
+
+Correr --node app.js--
